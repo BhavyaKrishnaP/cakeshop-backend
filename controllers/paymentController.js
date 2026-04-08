@@ -31,8 +31,8 @@ exports.createCheckoutSession = async (req, res) => {
       ],
       mode: "payment",
 
-      success_url: "http://localhost:5173/payment-success?session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: "http://localhost:5173/payment-error",
+      success_url: "https://cakeshop-frontend.vercel.app/payment-success?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: "https://cakeshop-frontend.vercel.app/payment-error",
 
       metadata: {
         productId: product._id.toString(),
