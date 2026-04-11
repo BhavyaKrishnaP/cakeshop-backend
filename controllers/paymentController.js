@@ -40,7 +40,8 @@ exports.createCheckoutSession = async (req, res) => {
         category: product.category,
         isSpecial: product.isSpecial,
         address: address || "",
-        phone: phone || ""
+        phone: phone || "",
+        userId: req.user.id
       }
     })
 
@@ -67,6 +68,7 @@ exports.verifyPaymentAndCreateOrder = async (req, res) => {
     const qty = Number(session.metadata.qty)
     const address = session.metadata.address
     const phone = session.metadata.phone
+    const userId = session.metadata.userId
 
     const existing = await orders.findOne({ stripeSessionId: session_id })
     if (existing) {
@@ -74,7 +76,7 @@ exports.verifyPaymentAndCreateOrder = async (req, res) => {
     }
 
     const order = await orders.create({
-      userId: req.user.id,
+      userId: session.metadata.userId || null,
       stripeSessionId: session_id,
       products: [
         {
