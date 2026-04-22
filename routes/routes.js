@@ -28,7 +28,7 @@ route.put("/product/:id",authMiddleware,adminMiddleware,productController.update
 route.delete("/product/:id",authMiddleware,adminMiddleware,productController.deleteProductController)
 route.put("/order/:id",authMiddleware,adminMiddleware,orderController.approveOrderController)
 route.get("/all-orders",authMiddleware,adminMiddleware,orderController.getAllOrdersController)
-route.get("/verify-payment",authMiddleware,paymentController.verifyPaymentAndCreateOrder)
+route.get("/verify-payment",paymentController.verifyPaymentAndCreateOrder)
 route.get("/all-testimonials",authMiddleware,adminMiddleware,testimonialController.getAllTestimonialsController)
 route.put("/testimonial/approve/:id",authMiddleware,adminMiddleware,testimonialController.approveTestimonialController)
 route.delete("/testimonial/:id",authMiddleware,adminMiddleware,testimonialController.deleteTestimonialController)
